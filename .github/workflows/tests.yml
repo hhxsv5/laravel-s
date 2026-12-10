@@ -15,5 +15,11 @@ jobs:
           extensions: curl, dom, fileinfo, mbstring, pcntl, xml, xmlwriter
           coverage: none
           tools: composer:v2
+      # Laravel 8 requires Carbon 2, which has no fix for these advisories.
+      # Limit the exception to CI and keep the advisories visible to audit.
+      - run: >-
+          composer config --json policy.advisories.ignore-id
+          '{"PKSA-4m8w-st5d-6d84":{"on-audit":false,"reason":"PHP 7.4 CI requires Carbon 2"},"PKSA-f7y1-63y2-26n7":{"on-audit":false,"reason":"PHP 7.4 CI requires Carbon 2"}}'
+      - run: composer require --dev --no-update --no-interaction 'nesbot/carbon:^2.72.6'
       - run: composer install --no-interaction --prefer-dist
       - run: composer test
