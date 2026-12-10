@@ -69,6 +69,7 @@ class Exporter
             $labels = ['{'];
             $allLabels = array_merge($defaultLabels, $metricLabels);
             foreach ($allLabels as $key => $value) {
+                $value = str_replace(['\\', "\n", '"'], ['\\\\', '\\n', '\\"'], (string)$value);
                 $labels[] = "{$key}=\"{$value}\",";
             }
             $labels[] = '}';
